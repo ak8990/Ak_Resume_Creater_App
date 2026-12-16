@@ -3335,13 +3335,16 @@ export default function App() {
       <nav className="sm:hidden fixed bottom-3 inset-x-4 z-40 bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-slate-700/80 shadow-2xl px-2 py-1.5 flex items-center justify-around">
         <button
           type="button"
-          onClick={() => setView('gallery')}
+          onClick={() => {
+            setView('editor');
+            setMobilePane('preview');
+          }}
           className={`flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[11px] font-bold transition-all ${
-            view === 'gallery' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+            view === 'editor' && mobilePane === 'preview' ? 'bg-indigo-600 text-white' : 'text-slate-300'
           }`}
         >
-          <LayoutGrid className="w-4 h-4" />
-          <span>100 Templates</span>
+          <FileText className="w-4 h-4" />
+          <span>Live Resume</span>
         </button>
 
         <button
@@ -3360,16 +3363,13 @@ export default function App() {
 
         <button
           type="button"
-          onClick={() => {
-            setView('editor');
-            setMobilePane('preview');
-          }}
+          onClick={() => setView('gallery')}
           className={`flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[11px] font-bold transition-all ${
-            view === 'editor' && mobilePane === 'preview' ? 'bg-indigo-600 text-white' : 'text-slate-300'
+            view === 'gallery' ? 'bg-indigo-600 text-white' : 'text-slate-300'
           }`}
         >
-          <FileText className="w-4 h-4" />
-          <span>Live Resume</span>
+          <LayoutGrid className="w-4 h-4" />
+          <span>100 Templates</span>
         </button>
       </nav>
 
